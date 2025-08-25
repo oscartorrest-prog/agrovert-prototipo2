@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AgroVert | Hidroponía Vertical</title>
+  <meta name="description" content="Prototipo interactivo de AgroVert: agricultura hidropónica vertical con monitoreo de pH, nutrientes, temperatura y luz.">
+  <meta property="og:title" content="AgroVert | Hidroponía Vertical">
+  <meta property="og:description" content="Prototipo interactivo con dashboard y dark mode.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="hero.jpg">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar" role="navigation" aria-label="Barra superior">
+    <div class="brand">🌱 <strong>AgroVert</strong></div>
+    <nav class="nav" aria-label="Secciones del sitio">
+      <a href="#inicio">Inicio</a>
+      <a href="#problema">Problema</a>
+      <a href="#solucion">Solución</a>
+      <a href="#beneficios">Beneficios</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <button id="toggleTheme" class="chip" aria-pressed="false" aria-label="Cambiar tema">Dark</button>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero" aria-label="Portada con imagen">
+      <div class="hero-overlay">
+        <h1>Agricultura Hidropónica Vertical</h1>
+        <p>Cultivos frescos, locales y sostenibles, con 90% menos agua.</p>
+        <div class="cta">
+          <a class="btn" href="#solucion">Ver solución</a>
+          <a class="btn ghost" href="#dashboard">Ver dashboard</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="problema" class="panel">
+      <h2>El problema</h2>
+      <ul class="bullets">
+        <li>Escasez de agua y aumento de costos.</li>
+        <li>Falta de espacio para cultivar en la ciudad.</li>
+        <li>Pérdida de frescura por transporte prolongado.</li>
+      </ul>
+    </section>
+
+    <section id="solucion" class="panel">
+      <h2>Nuestra solución</h2>
+      <p>Módulos hidropónicos verticales + app de monitoreo simple.</p>
+      <div class="cards">
+        <article class="card">
+          <h3>Modular</h3>
+          <p>Hasta 40 plantas en 1 m².</p>
+        </article>
+        <article class="card">
+          <h3>Eficiente</h3>
+          <p>Recirculación de agua (90% menos consumo).</p>
+        </article>
+        <article class="card">
+          <h3>Guiado</h3>
+          <p>App con pasos de siembra, nutrientes y cosecha.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="beneficios" class="panel">
+      <h2>Beneficios clave</h2>
+      <div class="benefits">
+        <div>💧 Ahorro de agua</div>
+        <div>🥬 Frescura local</div>
+        <div>📚 Educación y comunidad</div>
+        <div>📲 Tecnología simple</div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="panel" aria-live="polite">
+      <h2>Dashboard de cultivo</h2>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="resumen" role="tab" aria-controls="tab-resumen" aria-selected="true">Resumen</button>
+        <button class="tab" data-tab="historial" role="tab" aria-controls="tab-historial" aria-selected="false">Historial</button>
+        <button class="tab" data-tab="config" role="tab" aria-controls="tab-config" aria-selected="false">Configuración</button>
+      </div>
+      <div class="tabpane active" id="tab-resumen" role="tabpanel">
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric-head">
+              <label for="phRange">pH</label>
+              <span class="badge" id="phBadge">Óptimo</span>
+            </div>
+            <div class="bar" aria-hidden="true"><span id="phBar" style="width:62%"></span></div>
+            <small>Rango ideal 5.5–6.5 · Actual: <b id="phVal">6.2</b></small>
+            <input type="range" min="4.5" max="8.0" step="0.1" value="6.2" id="phRange" aria-label="pH">
+          </div>
+          <div class="metric">
+            <div class="metric-head">
+              <label for="nutRange">Nutrientes (ppm)</label>
+              <span class="badge warn" id="nutBadge">Atención</span>
+            </div>
+            <div class="bar warn" aria-hidden="true"><span id="nutBar" style="width:35%"></span></div>
+            <small>Recomendado 700–900 · Actual: <b id="nutVal">350</b></small>
+            <input type="range" min="0" max="1200" step="10" value="350" id="nutRange" aria-label="Nutrientes">
+          </div>
+          <div class="metric">
+            <div class="metric-head">
+              <label for="tempRange">Temp. ambiente (°C)</label>
+              <span class="badge" id="tempBadge">Óptimo</span>
+            </div>
+            <div class="bar" aria-hidden="true"><span id="tempBar" style="width:50%"></span></div>
+            <small>Objetivo 18–24 · Actual: <b id="tempVal">22</b></small>
+            <input type="range" min="10" max="35" step="1" value="22" id="tempRange" aria-label="Temperatura">
+          </div>
+          <div class="metric">
+            <div class="metric-head">
+              <label for="lightRange">Luz diaria (h)</label>
+              <span class="badge good" id="lightBadge">Óptimo</span>
+            </div>
+            <div class="bar good" aria-hidden="true"><span id="lightBar" style="width:80%"></span></div>
+            <small>Objetivo 12–14 · Actual: <b id="lightVal">12.8</b></small>
+            <input type="range" min="0" max="24" step="0.1" value="12.8" id="lightRange" aria-label="Luz diaria">
+          </div>
+        </div>
+        <div class="alerts" id="alertsBox" aria-live="polite">
+          <strong>Alertas:</strong>
+          <ul id="alertsList">
+            <li>⚠️ Nutrientes bajos: añadir solución hasta 750 ppm.</li>
+            <li>ℹ️ Próxima cosecha: lechuga 80% lista (2–3 días).</li>
+          </ul>
+          <button id="clearAlerts" class="chip">Limpiar alertas</button>
+        </div>
+      </div>
+      <div class="tabpane" id="tab-historial" role="tabpanel">
+        <p>Vista simple de variaciones recientes:</p>
+        <div class="history">
+          <div><b>pH</b> 6.1 → 6.2 → 6.3</div>
+          <div><b>ppm</b> 320 → 350 → 410</div>
+          <div><b>Temp</b> 21 → 22 → 23</div>
+          <div><b>Luz</b> 12.5 → 12.8 → 13.0</div>
+        </div>
+        <small>Puedes simular cambios moviendo los controles en “Resumen”.</small>
+      </div>
+      <div class="tabpane" id="tab-config" role="tabpanel">
+        <form class="config">
+          <div>
+            <label>Rango pH ideal</label>
+            <div class="inline">
+              <input id="phMin" type="number" step="0.1" value="5.5"> –
+              <input id="phMax" type="number" step="0.1" value="6.5">
+            </div>
+          </div>
+          <div>
+            <label>ppm objetivo</label>
+            <div class="inline">
+              <input id="ppmMin" type="number" step="10" value="700"> –
+              <input id="ppmMax" type="number" step="10" value="900">
+            </div>
+          </div>
+          <div>
+            <label>Temp ideal (°C)</label>
+            <div class="inline">
+              <input id="tMin" type="number" step="1" value="18"> –
+              <input id="tMax" type="number" step="1" value="24">
+            </div>
+          </div>
+          <div>
+            <label>Luz diaria ideal (h)</label>
+            <div class="inline">
+              <input id="lMin" type="number" step="0.1" value="12"> –
+              <input id="lMax" type="number" step="0.1" value="14">
+            </div>
+          </div>
+          <button id="saveCfg" type="button" class="btn small">Guardar</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="contacto" class="panel">
+      <h2>Contacto</h2>
+      <form id="contactForm" class="contact">
+        <input type="text" id="cName" placeholder="Nombre" required>
+        <input type="email" id="cMail" placeholder="Correo" required>
+        <textarea id="cMsg" rows="4" placeholder="Mensaje" required></textarea>
+        <button class="btn" type="submit">Enviar</button>
+        <span id="cStatus" class="hint" role="status" aria-live="polite"></span>
+      </form>
+    </section>
+  </main>
+
+  <button id="toTop" class="toTop" aria-label="Volver arriba">↑</button>
+  <footer class="foot">© 2025 AgroVert • Santiago, Chile</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
